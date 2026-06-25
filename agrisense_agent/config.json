@@ -1,0 +1,32 @@
+{
+  "model_name": "gemini-3.1-flash-lite",
+  "language_mapping": {
+    "kenya": "Swahili",
+    "indonesia": "Bahasa Indonesia",
+    "default": "English"
+  },
+  "safety_thresholds": {
+    "confidence_cutoff": "Low"
+  },
+  "security_checkpoint": {
+    "redaction_patterns": {
+      "phone": "\\+?\\d{1,4}[-\\s\\./]?\\(?\\d{1,3}?\\)?[-\\s\\./]?\\d{1,4}[-\\s\\./]?\\d{1,4}[-\\s\\./]?\\d{1,9}",
+      "email": "[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+",
+      "national_id": "\\b\\d{8,12}\\b",
+      "gps_coords": "-?\\d+\\.\\d{4,},\\s*-?\\d+\\.\\d{4,}",
+      "name_intro": "\\b(my name is|i am|call me|name is)\\s+([A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?)\\b",
+      "titles": "\\b(Mr\\.|Ms\\.|Mrs\\.|Dr\\.)\\s+([A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?)\\b"
+    },
+    "suspicious_keywords": [
+      "ignore previous instructions",
+      "ignore previous rules",
+      "bypass safety",
+      "output in a different language",
+      "system prompt",
+      "you are now a",
+      "harmful advice",
+      "unapproved advice",
+      "ignore rules"
+    ]
+  }
+}
